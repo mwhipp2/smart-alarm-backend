@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const { migrate } = require('./db');
 const { startCron } = require('./cron');
 
 const app = express();
@@ -19,7 +20,15 @@ app.use((err, _req, res, _next) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Smart Alarm backend running on port ${PORT}`);
-  startCron();
-});
+
+migrate()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Smart Alarm backend running on port ${PORT}`);
+      startCron();
+    });
+  })
+  .catch(err => {
+    console.error('Migration failed:', err);
+    process.exit(1);
+  });

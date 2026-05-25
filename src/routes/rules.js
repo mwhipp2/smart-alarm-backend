@@ -1,5 +1,5 @@
 const express = require('express');
-const db = require('../db');
+const { pool: db } = require('../db');
 const { TICKERS } = require('../services/markets');
 
 const router = express.Router();

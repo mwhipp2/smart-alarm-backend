@@ -1,5 +1,5 @@
 const cron = require('node-cron');
-const db = require('./db');
+const { pool: db } = require('./db');
 const { getQuotes } = require('./services/markets');
 const { evaluateRules } = require('./services/evaluator');
 const { sendAlarmNotification } = require('./services/notifications');
